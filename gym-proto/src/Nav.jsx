@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import JoinModal from './JoinModal';
-import { navData } from './data';
+import { downloadAppData, navData } from './data';
 
 function Nav({ loaderFinished, onAdminLoginClick }) {
     const navRef = useRef(null);
@@ -64,7 +64,9 @@ function Nav({ loaderFinished, onAdminLoginClick }) {
                 {/* Desktop CTAs */}
                 <div className="hidden sm:flex items-center gap-3 shrink-0">
                     <a
-                        href="#download-app"
+                        href={downloadAppData.downloadUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         data-hover
                         className="inline-flex items-center border border-white/40 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-white hover:text-black transition-colors whitespace-nowrap"
                     >
@@ -125,7 +127,9 @@ function Nav({ loaderFinished, onAdminLoginClick }) {
 
                         <div className="flex flex-col gap-2.5 pt-1">
                             <a
-                                href="#download-app"
+                                href={downloadAppData.downloadUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 onClick={() => setIsMobileMenuOpen(false)}
                                 className="w-full inline-flex items-center justify-center border border-white/30 text-white px-4 py-3 rounded-full text-sm font-medium hover:bg-white hover:text-black transition-colors"
                             >

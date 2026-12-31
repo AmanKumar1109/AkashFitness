@@ -51,6 +51,8 @@ export default function DownloadApp() {
                 <div className="pt-4 will-change-transform">
                     <a
                         href={downloadAppData.downloadUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         data-hover
                         className="inline-flex items-center gap-3 bg-white text-black px-8 py-4 rounded-full text-sm font-bold uppercase tracking-wider hover:bg-zinc-200 transition-colors"
                     >

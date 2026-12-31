@@ -204,7 +204,7 @@ export const downloadAppData = {
     heading: "Download the App",
     description: "Track your lifts, book sessions, and manage your Akash Fitness membership directly from your phone.",
     buttonText: "Download",
-    downloadUrl: "#download-app"
+    downloadUrl: "https://github.com/AmanKumar1109/AkashFitness/releases/download/AkashfitnessApp/akash-fitness.apk"
 };
 
 export const footerData = {
