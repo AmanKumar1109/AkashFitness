@@ -8,6 +8,7 @@ import CursorDot from './CursorDot';
 import PageLoader from './PageLoader';
 import Footer from './Footer';
 import Home from './route/Home';
+import AdminPortal from './route/AdminPortal';
 
 // Register ScrollTrigger globally
 gsap.registerPlugin(ScrollTrigger);
@@ -16,6 +17,7 @@ gsap.defaults({ force3D: true });
 function App() {
   const [revealStarted, setRevealStarted] = useState(false);
   const [loaderFinished, setLoaderFinished] = useState(false);
+  const [showAdminPortal, setShowAdminPortal] = useState(false);
 
   // --------------------------------------------------------
   // THE LENIS & GSAP ENGINE (UPDATED FOR MAXIMUM SMOOTHNESS)
@@ -75,6 +77,23 @@ function App() {
     }
   }, [loaderFinished]);
 
+  if (showAdminPortal) {
+    return (
+      <>
+        <CursorDot />
+        <AdminPortal
+          onBack={() => {
+            setShowAdminPortal(false);
+            if (window.lenis) {
+              window.lenis.start();
+            }
+            setTimeout(() => ScrollTrigger.refresh(), 100);
+          }}
+        />
+      </>
+    );
+  }
+
   return (
     <>
       <CursorDot />
@@ -83,7 +102,16 @@ function App() {
         onRevealStart={() => setRevealStarted(true)}
         onComplete={() => setLoaderFinished(true)}
       />
-      <Nav loaderFinished={loaderFinished} />
+      <Nav
+        loaderFinished={loaderFinished}
+        onAdminLoginClick={() => {
+          if (window.lenis) {
+            window.lenis.stop();
+          }
+          document.body.style.overflow = '';
+          setShowAdminPortal(true);
+        }}
+      />
       <Home revealStarted={revealStarted} loaderFinished={loaderFinished} />
       <Footer />
     </>

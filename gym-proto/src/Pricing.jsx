@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -126,7 +126,7 @@ const PricingCard = ({ tier }) => {
                 </div>
 
                 {/* Title */}
-                <h3 className="text-3xl md:text-5xl font-bold uppercase tracking-tight mb-2 whitespace-nowrap">
+                <h3 className="text-2xl md:text-4xl font-bold uppercase tracking-tight mb-2 whitespace-nowrap">
                     {tier.name}
                 </h3>
 
@@ -163,6 +163,11 @@ const PricingCard = ({ tier }) => {
 export default function Pricing() {
     const sectionRef = useRef(null);
     const headerRef = useRef(null);
+    const [selectedCategory, setSelectedCategory] = useState('workout');
+
+    const visibleTiers = pricingData.tiers.filter(
+        (t) => t.category === selectedCategory
+    );
 
     useGSAP(() => {
         // Header reveal
@@ -199,7 +204,7 @@ export default function Pricing() {
             ref={sectionRef}
             className="relative w-full min-h-screen bg-black text-white font-sans flex flex-col pt-32 pb-12 overflow-hidden"
         >
-            <div ref={headerRef} className="w-full max-w-7xl mx-auto px-6 md:px-12 mb-12 flex flex-col md:flex-row justify-between items-start md:items-end z-10">
+            <div ref={headerRef} className="w-full max-w-7xl mx-auto px-6 md:px-12 mb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 z-10">
                 <div>
                     <h2 className="text-5xl md:text-7xl font-bold tracking-tighter uppercase leading-none mb-2">
                         {pricingData.header.title}
@@ -208,11 +213,42 @@ export default function Pricing() {
                         {pricingData.header.subtitle}
                     </p>
                 </div>
+
+                {/* Category Filter Tabs */}
+                <div className="inline-flex items-center rounded-full border border-white/15 bg-white/5 p-1">
+                    {pricingData.categories.map((cat) => {
+                        const active = selectedCategory === cat.id;
+                        return (
+                            <button
+                                key={cat.id}
+                                type="button"
+                                onClick={() => setSelectedCategory(cat.id)}
+                                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
+                                    active
+                                        ? 'bg-white text-black'
+                                        : 'text-white/70 hover:text-white'
+                                }`}
+                            >
+                                {cat.label}
+                            </button>
+                        );
+                    })}
+                </div>
             </div>
 
-            <div className="flex-1 w-full max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col lg:flex-row gap-4 h-[80vh] lg:h-auto min-h-[600px]">
-                {pricingData.tiers.map((tier) => (
-                    <PricingCard key={tier.id} tier={tier} />
+            <div className="flex-1 w-full max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col lg:flex-row gap-4 min-h-[540px]">
+                {visibleTiers.map((tier) => (
+                    <PricingCard key={tier.planId} tier={tier} />
+                ))}
+            </div>
+
+            {/* Terms & Conditions */}
+            <div className="w-full max-w-7xl mx-auto px-6 md:px-12 mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-white/45">
+                <span className="uppercase tracking-widest text-white/60 font-medium">
+                    Terms &amp; Conditions:
+                </span>
+                {pricingData.terms.map((term, idx) => (
+                    <span key={idx}>• {term}</span>
                 ))}
             </div>
         </section>
